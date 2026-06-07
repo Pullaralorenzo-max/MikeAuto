@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-config="nom">Chargement...</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Configuration dynamique de Mike Auto -->
+    <script src="config.js"></script>
+</head>
+<body>
+
+    <!-- Effets de lumières d'ambiance en arrière-plan -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Barre de navigation futuriste effet verre (Glassmorphism) -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img data-img="imgLogo" alt="Logo" class="logo-icon">
+                    <span data-config="nom" class="logo-text"></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#about">L'Agence</a></li>
+                <li><a href="#occasions">Stock</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#devis-section">Estimer / Financer</a></li>
+            </ul>
+            
+            <!-- Icônes d'actions épurées et lumineuses -->
+            <div class="nav-actions">
+                <a href="#" id="nav-phone-link" class="icon-action-btn phone-btn" title="Nous appeler immédiatement">
+                    📞
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="icon-action-btn fb-btn" title="Suivez-nous sur Facebook">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Hero Dynamique -->
+        <section id="hero" class="hero-variant">
+            <div class="hero-grid">
+                <div class="hero-text-block">
+                    <span class="hero-badge">✨ Partenaire de confiance</span>
+                    <h1 data-config="slogan"></h1>
+                    <p data-config="descriptionShort" class="hero-p"></p>
+                    <div class="hero-cta-group">
+                        <a href="#occasions" class="btn-primary">Voir le stock</a>
+                        <a href="#devis-section" class="btn-secondary">Demander un devis</a>
+                    </div>
+                </div>
+                <div class="hero-image-block">
+                    <div class="image-overlay-card">
+                        <img data-img="imgHero" alt="Showroom Automobile">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bandeau de Chiffres Clés Lumineux -->
+        <div class="trust-bar">
+            <div class="trust-item"><strong>+10 ans</strong><span>D'Expertise</span></div>
+            <div class="trust-item"><strong>100%</strong><span>Véhicules Inspectés</span></div>
+            <div class="trust-item"><strong>6j/7</strong><span>Sur Rendez-vous</span></div>
+        </div>
+
+        <!-- Section À Propos -->
+        <section id="about" class="about-variant">
+            <div class="about-grid">
+                <div class="about-img-box">
+                    <img data-img="imgAbout" alt="Notre expertise">
+                </div>
+                <div class="about-text-box">
+                    <span class="section-tag">Qui sommes-nous ?</span>
+                    <h2>Votre projet auto chez <span data-config="nom"></span></h2>
+                    <p data-config="aboutText"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Véhicules d'Occasion (Stock) -->
+        <section id="occasions" class="showroom-section">
+            <div class="section-header">
+                <span class="section-tag">Arrivages récents</span>
+                <h2>Notre Sélection Occasion</h2>
+                <p>Des véhicules rigoureusement sélectionnés, révisés et garantis.</p>
+            </div>
+
+            <div class="modern-grid">
+                <!-- Carte 1 -->
+                <div class="modern-card">
+                    <div class="card-img-wrapper">
+                        <img data-img="imgCar1" alt="Voiture d'occasion 1">
+                    </div>
+                    <div class="card-body">
+                        <h3>Véhicule Sélectionné 1</h3>
+                        <p class="specs">Garantie constructeur • Kilométrage certifié</p>
+                        <div class="card-footer">
+                            <span class="price">Sur demande</span>
+                            <button class="btn-card" onclick="ouvrirModale('Véhicule 1')">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carte 2 -->
+                <div class="modern-card">
+                    <div class="card-img-wrapper">
+                        <img data-img="imgCar2" alt="Voiture d'occasion 2">
+                    </div>
+                    <div class="card-body">
+                        <h3>Véhicule Sélectionné 2</h3>
+                        <p class="specs">Historique complet • Prêt à rouler</p>
+                        <div class="card-footer">
+                            <span class="price">Sur demande</span>
+                            <button class="btn-card" onclick="ouvrirModale('Véhicule 2')">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carte 3 -->
+                <div class="modern-card">
+                    <div class="card-img-wrapper">
+                        <img data-img="imgCar3" alt="Voiture d'occasion 3">
+                    </div>
+                    <div class="card-body">
+                        <h3>Véhicule Sélectionné 3</h3>
+                        <p class="specs">Contrôle technique certifié • Entretien à jour</p>
+                        <div class="card-footer">
+                            <span class="price">Sur demande</span>
+                            <button class="btn-card" onclick="ouvrirModale('Véhicule 3')">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carte 4 -->
+                <div class="modern-card">
+                    <div class="card-img-wrapper">
+                        <img data-img="imgCar4" alt="Voiture d'occasion 4">
+                    </div>
+                    <div class="card-body">
+                        <h3>Véhicule Sélectionné 4</h3>
+                        <p class="specs">Idéal jeune conducteur • Faible consommation</p>
+                        <div class="card-footer">
+                            <span class="price">Sur demande</span>
+                            <button class="btn-card" onclick="ouvrirModale('Véhicule 4')">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOUVEAU : Section Services & Atelier (Côte à côte / Grille horizontale) -->
+        <section id="services" class="services-variant">
+            <div class="section-header">
+                <span class="section-tag">Prestations</span>
+                <h2>Atelier & Services Pro</h2>
+            </div>
+            
+            <div class="services-modern-list">
+                <!-- Service 1 -->
+                <div class="service-row-card">
+                    <img data-img="imgService1" alt="Service 1">
+                    <div class="srv-info">
+                        <h3>Entretien de base</h3>
+                        <p>Vidange moteur, changement du filtre et contrôles des niveaux essentiels.</p>
+                    </div>
+                    <span class="srv-price">79,99 €</span>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-row-card">
+                    <img data-img="imgService2" alt="Service 2">
+                    <div class="srv-info">
+                        <h3>Entretien complet</h3>
+                        <p>Prestation complète avec filtres, diagnostic approfondi et système de freinage.</p>
+                    </div>
+                    <span class="srv-price">149,99 €</span>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-row-card">
+                    <img data-img="imgService3" alt="Service 3">
+                    <div class="srv-info">
+                        <h3>Diagnostic valise</h3>
+                        <p>Lecture des codes défauts via valise électronique de dernière génération.</p>
+                    </div>
+                    <span class="srv-price">49,99 €</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Formulaire Devis -->
+        <section id="devis-section" class="devis-standalone">
+            <div class="devis-grid">
+                <div class="devis-info-side">
+                    <span class="section-tag light">Recherche sur-mesure</span>
+                    <h2>Demandez un devis personnalisé en 2 minutes</h2>
+                    <p>Notre équipe analyse votre dossier rapidement pour vous répondre avec une offre adaptée.</p>
+                    <div class="bullet-points">
+                        <p>⚡ Réponse garantie sous 24/48h</p>
+                        <p>🔒 Étude gratuite et sécurisée</p>
+                    </div>
+                </div>
+                <div class="devis-form-side">
+                    <form id="form-devis" action="#" method="post">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="devis-name">Nom</label>
+                                <input type="text" id="devis-name" name="name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="firstname">Prénom</label>
+                                <input type="text" id="firstname" name="firstname" placeholder="Votre prénom" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="devis-email">Adresse Email</label>
+                            <input type="email" id="devis-email" name="email" placeholder="exemple@domaine.com" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="vehicule">Modèle de voiture</label>
+                                <input type="text" id="vehicule" name="vehicule" placeholder="Ex: Golf, Clio..." required>
+                            </div>
+                            <div class="form-field">
+                                <label for="year">Année</label>
+                                <input type="number" id="year" name="year" placeholder="Ex: 2020" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="description">Détails de l'intervention ou recherche</label>
+                            <textarea id="description" name="description" placeholder="Précisez vos besoins..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit-modern">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Cartographie / Contact -->
+        <section id="contact" class="map-section-variant">
+            <div class="map-grid">
+                <div class="map-info-box">
+                    <h2>Nous rencontrer</h2>
+                    <p class="address-p">📍 <span data-config="adresseComplete"></span></p>
+                    <p class="hours-p">📅 Atelier ouvert uniquement sur RDV</p>
+                </div>
+                <div class="map-iframe-box">
+                    <iframe id="dynamic-map" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="modern-footer">
+        <div class="footer-top">
+            <h3 data-config="nom"></h3>
+            <p data-config="slogan"></p>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span data-config="nom"></span>. Tous droits réservés.</p>
+            <p class="author-tag">Conception pro : Lorenzo Pullara</p>
+        </div>
+    </footer>
+
+    <!-- Fenêtre de réservation Modale -->
+    <div id="modale" class="modale">
+        <div class="modale-content">
+            <span class="close" onclick="fermerModale()">×</span>
+            <h2>Demande d'information : <span id="car-name"></span></h2>
+            <form id="form-modale" action="#" method="post">
+                <input type="text" name="name" placeholder="Votre nom complet" required>
+                <input type="email" name="email" placeholder="Votre adresse email" required>
+                <input type="tel" name="phone" placeholder="Votre numéro de téléphone" required>
+                <button type="submit" class="btn-submit-modern">Confirmer ma demande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bouton d'action flottant synchro Calendly -->
+    <a href="#" id="calendly-btn" class="calendly-float" target="_blank" rel="noopener noreferrer" title="Prendre rendez-vous">📅 Prendre RDV</a>
+
+    <!-- Logique d'injection JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Remplissage dynamique des textes
+            document.querySelectorAll('[data-config]').forEach(element => {
+                const key = element.getAttribute('data-config');
+                if (ClientConfig[key]) {
+                    if (element.tagName.toLowerCase() === 'title') {
+                        document.title = `${ClientConfig[key]} | Expertise Automobile`;
+                    } else {
+                        element.innerText = ClientConfig[key];
+                    }
+                }
+            });
+
+            // Remplissage dynamique des images
+            document.querySelectorAll('[data-img]').forEach(imgElement => {
+                const imgKey = imgElement.getAttribute('data-img');
+                if (ClientConfig[imgKey]) {
+                    imgElement.src = ClientConfig[imgKey];
+                }
+            });
+
+            // Injection des liens de passerelle
+            if (document.getElementById('nav-phone-link')) {
+                document.getElementById('nav-phone-link').href = `tel:${ClientConfig.telephoneLien}`;
+            }
+            if (document.getElementById('calendly-btn')) {
+                document.getElementById('calendly-btn').href = ClientConfig.calendlyUrl;
+            }
+            if (document.getElementById('form-devis')) {
+                document.getElementById('form-devis').action = ClientConfig.formspreeDevis;
+            }
+            if (document.getElementById('form-modale')) {
+                document.getElementById('form-modale').action = ClientConfig.formspreeModale;
+            }
+            if (document.getElementById('dynamic-map')) {
+                document.getElementById('dynamic-map').src = ClientConfig.googleMapsSrc;
+            }
+        });
+
+        function ouvrirModale(nomVoiture) {
+            document.getElementById("modale").style.display = "flex"; 
+            document.getElementById("car-name").innerText = nomVoiture;
+        }
+
+        function fermerModale() {
+            document.getElementById("modale").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("modale")) {
+                fermerModale();
+            }
+        }
+    </script>
+</body>
+</html>

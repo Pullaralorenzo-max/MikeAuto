@@ -1,0 +1,808 @@
+/* ==========================================================================
+   1. VARIABLES & PALETTE DESIGN DYNAMIQUE (THÈME CYBER-PREMIUM)
+   ========================================================================== */
+:root {
+    --brand-light: #0a0e17;          /* Fond de page sombre carbone */
+    --brand-dark: #121826;           /* Conteneurs et cartes sombres enrichis */
+    --brand-accent: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); /* Dégradé Cyan Électrique */
+    --brand-accent-solid: #00f2fe;   /* Cyan pur pour les petits éléments */
+    --brand-accent-hover: linear-gradient(135deg, #38ef7d 0%, #11998e 100%); /* Vert sport dynamique au survol */
+    --bg-light: #161f33;             /* Pour détacher les sections secondaires */
+    --text-main: #f1f5f9;            /* Blanc cristal ultra-lisible */
+    --text-muted: #94a3b8;           /* Gris acier textuel pour les sous-titres */
+    --border-color: rgba(255, 255, 255, 0.06); /* Bordure ultra fine transparente style verre */
+    --neon-glow: 0 0 20px rgba(0, 242, 254, 0.35); /* Halo lumineux néon */
+    --radius: 12px;
+    --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Réinitialisation complète */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    background-color: var(--brand-light);
+    line-height: 1.6;
+    position: relative;
+}
+
+/* ==========================================================================
+   2. EFFETS DE LUMIÈRES D'AMBIANCE (ANIMÉS)
+   ========================================================================== */
+.ambient-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.1) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: -1;
+    pointer-events: none;
+    animation: pulseAmbient 8s infinite alternate ease-in-out;
+}
+.glow-1 { top: 10%; left: -10%; }
+.glow-2 { top: 60%; right: -10%; animation-delay: 4s; }
+
+@keyframes pulseAmbient {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+    100% { transform: scale(1.2) translate(30px, 20px); opacity: 0.9; }
+}
+
+/* ==========================================================================
+   3. NAVBAR EFFET VERRE FUMÉ (GLASSMORPHISM)
+   ========================================================================== */
+.main-header {
+    background-color: rgba(10, 14, 23, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+}
+
+.logo-icon {
+    height: 38px;
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.5));
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-links a:hover {
+    color: var(--brand-accent-solid);
+}
+
+/* Ligne animée sous les liens au survol */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--brand-accent);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Groupe boutons d'actions */
+.nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-action-btn {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.icon-action-btn:hover {
+    background: var(--brand-accent);
+    box-shadow: var(--neon-glow);
+    border-color: transparent;
+    transform: translateY(-3px) scale(1.05);
+}
+
+.icon-action-btn.fb-btn:hover {
+    background: #1877f2;
+    box-shadow: 0 0 20px rgba(24, 119, 242, 0.5);
+}
+
+/* ==========================================================================
+   4. HERO SECTION PREMIUM DYNAMIQUE
+   ========================================================================== */
+.hero-variant {
+    padding: 100px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(0, 242, 254, 0.08);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    color: var(--brand-accent-solid);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.hero-text-block h1 {
+    font-size: 3.4rem;
+    color: #ffffff;
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.hero-p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 16px;
+}
+
+/* Boutons au design dégradé néon */
+.btn-primary {
+    background: var(--brand-accent);
+    color: #000000;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    background: var(--brand-accent-hover);
+    box-shadow: 0 8px 25px rgba(56, 239, 125, 0.35);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--brand-accent-solid);
+    transform: translateY(-3px);
+}
+
+.hero-image-block img {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    transition: var(--transition-smooth);
+}
+
+.hero-image-block:hover img {
+    transform: scale(1.02) rotate(0.5deg);
+    border-color: rgba(0, 242, 254, 0.2);
+}
+
+/* Bandeau Trust Lumineux */
+.trust-bar {
+    background: linear-gradient(90deg, var(--brand-dark) 0%, var(--bg-light) 50%, var(--brand-dark) 100%);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 32px 24px;
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.trust-item strong {
+    display: block;
+    font-size: 2rem;
+    background: var(--brand-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.trust-item span {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. SECTIONS & GRILLES DE CATALOGUE (STOCKS)
+   ========================================================================== */
+section {
+    padding: 100px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--brand-accent-solid);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-tag.light {
+    color: #4facfe;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+/* Cartes de véhicules avec effet de lumière néon au survol */
+.modern-card {
+    background: var(--brand-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.modern-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 242, 254, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), var(--neon-glow);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.modern-card:hover .card-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.specs {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 18px;
+}
+
+.card-footer .price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.btn-card {
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-card:hover {
+    background: var(--brand-accent);
+    color: #000000;
+    font-weight: 700;
+    box-shadow: var(--neon-glow);
+}
+
+/* ==========================================================================
+   6. ZONE SERVICES ET ATELIER (CÔTE À CÔTE EN GRILLE)
+   ========================================================================== */
+.services-variant {
+    background-color: var(--bg-light);
+    max-width: 100%;
+}
+
+.services-modern-list {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Force la disposition côte à côte */
+    gap: 32px;
+}
+
+/* Transformation complète des anciennes lignes en cartes verticales */
+.service-row-card {
+    background: var(--brand-dark);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--brand-accent-solid); /* Liseré lumineux supérieur */
+    padding: 40px 30px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    transition: var(--transition-smooth);
+}
+
+.service-row-card:hover {
+    border-color: var(--brand-accent-solid);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 242, 254, 0.2);
+}
+
+.service-row-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.3));
+}
+
+.srv-info {
+    flex: 1;
+}
+
+.srv-info h3 {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.srv-info p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.srv-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--brand-accent-solid);
+    margin-top: auto; /* Aligne le prix parfaitement en bas */
+}
+
+/* ==========================================================================
+   7. ZONE FORMULAIRE DE DEVIS FOUDROYANT
+   ========================================================================== */
+.devis-standalone {
+    background: radial-gradient(circle at top right, #16223f 0%, var(--brand-dark) 100%);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    max-width: 100%;
+}
+
+.devis-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 60px;
+    align-items: center;
+}
+
+.devis-info-side h2 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.devis-info-side p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+}
+
+.bullet-points p {
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.devis-form-side form {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 36px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.devis-form-side label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.devis-form-side input, .devis-form-side textarea {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(10, 14, 23, 0.6);
+    color: white;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.devis-form-side input:focus, .devis-form-side textarea:focus {
+    outline: none;
+    border-color: var(--brand-accent-solid);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    background-color: rgba(10, 14, 23, 0.9);
+}
+
+.devis-form-side textarea {
+    height: 100px;
+    resize: none;
+}
+
+.btn-submit-modern {
+    background: var(--brand-accent);
+    color: #000000;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+    transition: var(--transition-smooth);
+}
+
+.btn-submit-modern:hover {
+    background: var(--brand-accent-hover);
+    box-shadow: 0 8px 25px rgba(56, 239, 125, 0.3);
+}
+
+/* ==========================================================================
+   8. COMPOSANTS APARTÉ / LOCALISATION
+   ========================================================================== */
+.about-variant .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-img-box img {
+    border-radius: var(--radius);
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.map-section-variant {
+    background-color: var(--bg-light);
+    max-width: 100%;
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+    background: var(--brand-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.map-info-box {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.map-info-box h2 {
+    margin-bottom: 24px;
+    font-size: 2rem;
+}
+
+.address-p {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.map-iframe-box {
+    height: 400px;
+}
+
+.map-iframe-box iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   9. EXTRA-STRUCTURES (FOOTER, CALENDLY & MODALE)
+   ========================================================================== */
+.modern-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 60px 24px;
+    text-align: center;
+    background-color: var(--brand-light);
+}
+
+.footer-top h3 {
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.footer-top p {
+    color: var(--text-muted);
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: #57657a;
+}
+
+/* Bouton flottant Calendly avec animation de pulsation infinie */
+.calendly-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00a2ff;
+    color: white;
+    padding: 16px 26px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 162, 255, 0.4);
+    z-index: 1500;
+    transition: var(--transition-smooth);
+    animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+    0% { box-shadow: 0 0 0 0 rgba(0, 162, 255, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 162, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 162, 255, 0); }
+}
+
+/* Fenêtre modale stylisée */
+.modale {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(5, 7, 12, 0.8);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modale-content {
+    background: var(--brand-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--neon-glow);
+    padding: 40px;
+    border-radius: var(--radius);
+    max-width: 440px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+}
+
+.modale-content h2 {
+    font-size: 1.6rem;
+    color: #ffffff;
+}
+
+.modale-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.modale-content input {
+    padding: 14px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+}
+
+.modale-content input:focus {
+    outline: none;
+    border-color: var(--brand-accent-solid);
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close:hover { color: white; }
+
+/* ==========================================================================
+   10. RESPONSIVE MULTI-ÉCRANS SYSTÉMIQUE
+   ========================================================================== */
+@media (max-width: 960px) {
+    .hero-grid, .devis-grid, .about-variant .about-grid, .map-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .hero-text-block h1 {
+        font-size: 2.6rem;
+    }
+    .map-grid {
+        border-radius: var(--radius);
+    }
+    .map-info-box {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .hero-cta-group {
+        flex-direction: column;
+    }
+    .btn-primary, .btn-secondary {
+        text-align: center;
+    }
+}
