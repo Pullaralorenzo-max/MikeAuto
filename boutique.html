@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique de pièces mécaniques | Mike Auto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="boutique.css">
+    <script src="config.js"></script>
+</head>
+<body>
+
+    <!-- Effets de lumières d'ambiance -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Barre de navigation -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img data-img="imgLogo" alt="Logo" class="logo-icon">
+                    <span data-config="nom" class="logo-text"></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#hero">Accueil</a></li>
+                <li><a href="index.html#about">L'Agence</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+                <li><a href="index.html#devis-section">Devis</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#" id="nav-phone-link" class="icon-action-btn phone-btn" title="Nous appeler">📞</a>
+                <button class="panier-nav-btn" onclick="afficherTiroir()" title="Voir mon panier">
+                    🛒
+                    <span class="panier-count" data-panier-count>0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- En-tête boutique -->
+        <section class="boutique-hero">
+            <span class="section-tag">Pièces & Accessoires</span>
+            <h1>Boutique de pièces mécaniques</h1>
+            <p>Des pièces auto de qualité, des grandes marques aux meilleurs prix. Freinage, moteur, filtration, distribution... Livraison rapide et expertise Mike Auto.</p>
+        </section>
+
+        <!-- Barre d'outils -->
+        <div class="boutique-toolbar">
+            <div class="recherche-box">
+                <input type="text" id="recherche-input" placeholder="Rechercher une pièce, une marque, une référence...">
+            </div>
+            <div class="tri-box">
+                <select id="tri-select">
+                    <option value="defaut">Trier par : Pertinence</option>
+                    <option value="prix-asc">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="note">Meilleures notes</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filtres catégories -->
+        <div class="filtres-categories" id="filtres-categories"></div>
+
+        <!-- Compteur de résultats -->
+        <p class="compteur-resultats" id="compteur-resultats"></p>
+
+        <!-- Grille des produits -->
+        <div class="grille-produits" id="grille-produits"></div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="modern-footer">
+        <div class="footer-top">
+            <h3 data-config="nom"></h3>
+            <p data-config="slogan"></p>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span data-config="nom"></span>. Tous droits réservés.</p>
+            <p class="author-tag">Conception pro : Lorenzo Pullara</p>
+        </div>
+    </footer>
+
+    <!-- Overlay + Tiroir panier -->
+    <div class="overlay-panier" id="overlay-panier" onclick="masquerTiroir()"></div>
+    <aside class="tiroir-panier" id="tiroir-panier">
+        <div class="tiroir-header">
+            <h3>🛒 Mon panier</h3>
+            <button class="tiroir-close" onclick="masquerTiroir()">×</button>
+        </div>
+        <div class="tiroir-corps" id="corps-panier"></div>
+        <div class="tiroir-footer">
+            <div class="tiroir-total">
+                <span>Total :</span>
+                <strong id="total-panier">0,00 €</strong>
+            </div>
+            <a href="commande.html" class="btn-commander">Passer la commande</a>
+            <button class="btn-vider" onclick="viderPanier()">Vider le panier</button>
+        </div>
+    </aside>
+
+    <!-- Fiche produit (modale) -->
+    <div class="fiche-modale" id="fiche-produit">
+        <div class="fiche-content">
+            <span class="fiche-close" onclick="fermerFiche()">×</span>
+            <div id="fiche-contenu"></div>
+        </div>
+    </div>
+
+    <!-- Injection config (logo, nom, téléphone) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('[data-config]').forEach(el => {
+                const key = el.getAttribute('data-config');
+                if (ClientConfig[key]) el.innerText = ClientConfig[key];
+            });
+            document.querySelectorAll('[data-img]').forEach(img => {
+                const key = img.getAttribute('data-img');
+                if (ClientConfig[key]) img.src = ClientConfig[key];
+            });
+            const phone = document.getElementById('nav-phone-link');
+            if (phone) phone.href = `tel:${ClientConfig.telephoneLien}`;
+        });
+    </script>
+
+    <script src="produits.js"></script>
+    <script src="boutique.js"></script>
+</body>
+</html>

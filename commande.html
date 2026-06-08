@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finaliser ma commande | Mike Auto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="boutique.css">
+    <script src="config.js"></script>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img data-img="imgLogo" alt="Logo" class="logo-icon">
+                    <span data-config="nom" class="logo-text"></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#hero">Accueil</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#devis-section">Devis</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="boutique.html" class="panier-nav-btn" title="Retour boutique">🛒
+                    <span class="panier-count" data-panier-count>0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="commande-section">
+            <div class="boutique-hero" style="margin-top:0; text-align:left; padding:0;">
+                <span class="section-tag">Étape finale</span>
+                <h1>Finaliser ma commande</h1>
+            </div>
+
+            <!-- Vue commande (formulaire + récap) -->
+            <div class="commande-grid" id="vue-commande">
+                <div class="commande-form">
+                    <h3>Vos coordonnées</h3>
+                    <form id="form-commande">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="c-nom">Nom</label>
+                                <input type="text" id="c-nom" name="nom" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="c-prenom">Prénom</label>
+                                <input type="text" id="c-prenom" name="prenom" placeholder="Votre prénom" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="c-email">Email</label>
+                            <input type="email" id="c-email" name="email" placeholder="exemple@domaine.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="c-tel">Téléphone</label>
+                            <input type="tel" id="c-tel" name="telephone" placeholder="04XX XX XX XX" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="c-adresse">Adresse de livraison</label>
+                            <input type="text" id="c-adresse" name="adresse" placeholder="Rue, numéro" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="c-cp">Code postal</label>
+                                <input type="text" id="c-cp" name="codepostal" placeholder="7301" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="c-ville">Ville</label>
+                                <input type="text" id="c-ville" name="ville" placeholder="Boussu" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="c-notes">Note (optionnel)</label>
+                            <textarea id="c-notes" name="notes" placeholder="Précisez le modèle exact de votre véhicule, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn-ajout grand">Valider ma commande</button>
+                    </form>
+                </div>
+
+                <div class="commande-recap">
+                    <h3>Récapitulatif</h3>
+                    <div id="recap-commande"></div>
+                    <div class="recap-total-ligne">
+                        <span>Total à payer :</span>
+                        <strong id="recap-total">0,00 €</strong>
+                    </div>
+                    <p style="color:var(--text-muted); font-size:0.82rem; margin-top:12px;">
+                        Paiement sécurisé à la livraison ou en atelier. Frais de port offerts dès 99 €.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Confirmation après commande -->
+            <div class="confirmation" id="vue-confirmation" style="display:none;">
+                <span class="check">✅</span>
+                <h2>Merci pour votre commande !</h2>
+                <p style="color:var(--text-muted); max-width:520px; margin:12px auto;">
+                    Votre commande a bien été enregistrée. Notre équipe Mike Auto vous contactera rapidement
+                    pour confirmer la disponibilité et organiser la livraison.
+                </p>
+                <p id="conf-numero" style="font-weight:700; margin-top:8px;"></p>
+                <a href="boutique.html" class="btn-commander" style="max-width:280px; margin:24px auto 0;">Retour à la boutique</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="modern-footer">
+        <div class="footer-top">
+            <h3 data-config="nom"></h3>
+            <p data-config="slogan"></p>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span data-config="nom"></span>. Tous droits réservés.</p>
+            <p class="author-tag">Conception pro : Lorenzo Pullara</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('[data-config]').forEach(el => {
+                const key = el.getAttribute('data-config');
+                if (ClientConfig[key]) el.innerText = ClientConfig[key];
+            });
+            document.querySelectorAll('[data-img]').forEach(img => {
+                const key = img.getAttribute('data-img');
+                if (ClientConfig[key]) img.src = ClientConfig[key];
+            });
+        });
+    </script>
+
+    <script src="produits.js"></script>
+    <script src="boutique.js"></script>
+
+    <!-- Logique spécifique à la page commande -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("form-commande");
+            if (!form) return;
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const panier = getPanier();
+                if (panier.length === 0) {
+                    notifier("Votre panier est vide");
+                    return;
+                }
+                // Génère un numéro de commande
+                const numero = "MA-" + Date.now().toString().slice(-6);
+                document.getElementById("conf-numero").textContent = "Numéro de commande : " + numero;
+                document.getElementById("vue-commande").style.display = "none";
+                document.getElementById("vue-confirmation").style.display = "block";
+                viderPanier();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+    </script>
+</body>
+</html>
