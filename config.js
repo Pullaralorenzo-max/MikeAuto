@@ -1,9 +1,9 @@
 const ClientConfig = {
     // --- Identité visuelle & Textes ---
     nom: "Mike Auto",
-    slogan: "Expertise Automobile à Votre Service",
-    descriptionShort: "La mécanique chez Mike Auto",
-    aboutText: "Spécialistes de l'occasion et de la mécanique, nous garantissons des véhicules inspectés et un entretien rigoureux. Votre sécurité et votre satisfaction sont nos priorités.",
+    slogan: "Pièces mécaniques & atelier à votre service",
+    descriptionShort: "La boutique de pièces auto de Mike Auto",
+    aboutText: "Spécialistes de la mécanique, nous sélectionnons des pièces fiables pour l'entretien, le freinage, le moteur et le diagnostic. Votre sécurité et votre satisfaction sont nos priorités.",
     
     // --- Coordonnées de contact ---
     telephoneAffichage: "0472 79 07 83", // Format espacé pour une meilleure lecture sur le site

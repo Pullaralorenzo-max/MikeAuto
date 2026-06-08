@@ -806,3 +806,471 @@ section {
         text-align: center;
     }
 }
+
+/* ==========================================================================
+   11. BOUTIQUE E-COMMERCE PIÈCES MÉCANIQUES
+   ========================================================================== */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.auth-open-btn,
+.menu-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.auth-open-btn:hover,
+.menu-toggle:hover {
+    background: var(--brand-accent);
+    box-shadow: var(--neon-glow);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.hero-stats span {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 10px 14px;
+    color: var(--text-muted);
+}
+
+.hero-stats strong {
+    color: var(--brand-accent-solid);
+}
+
+.hero-image-block {
+    position: relative;
+}
+
+.hero-floating-card {
+    position: absolute;
+    right: 20px;
+    bottom: -20px;
+    display: grid;
+    gap: 4px;
+    padding: 18px 22px;
+    color: #fff;
+    background: rgba(18, 24, 38, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    box-shadow: var(--neon-glow);
+    backdrop-filter: blur(14px);
+}
+
+.hero-floating-card span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.shop-section {
+    padding-top: 90px;
+}
+
+.shop-toolbar {
+    max-width: 1180px;
+    margin: 0 auto 28px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.shop-toolbar label {
+    color: var(--text-muted);
+}
+
+.shop-toolbar select,
+.checkout-form select {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 42px 14px 16px;
+}
+
+.shop-toolbar option,
+.checkout-form option {
+    color: #111827;
+}
+
+.product-card {
+    position: relative;
+}
+
+.product-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    color: #06111f;
+    background: var(--brand-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.delivery-section,
+.checkout-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 90px 24px;
+}
+
+.delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.delivery-card,
+.checkout-form,
+.auth-card,
+.cart-panel {
+    background: rgba(18, 24, 38, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
+.delivery-card {
+    padding: 28px;
+    transition: var(--transition-smooth);
+}
+
+.delivery-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 242, 254, 0.35);
+    box-shadow: var(--neon-glow);
+}
+
+.delivery-icon {
+    font-size: 2rem;
+}
+
+.delivery-card h3 {
+    margin: 14px 0 8px;
+    font-size: 1.3rem;
+}
+
+.delivery-card p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.delivery-card strong {
+    color: var(--brand-accent-solid);
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 42px;
+    align-items: start;
+}
+
+.checkout-grid h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1;
+    margin: 18px 0;
+}
+
+.checkout-grid p {
+    color: var(--text-muted);
+}
+
+.checkout-form {
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+}
+
+.checkout-message {
+    min-height: 24px;
+    color: var(--brand-accent-solid);
+    font-weight: 700;
+}
+
+.demo-card-fields {
+    padding: 18px;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+}
+
+.cart-float-button {
+    position: fixed;
+    right: 24px;
+    bottom: 108px;
+    z-index: 1200;
+    width: 66px;
+    height: 66px;
+    border: none;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    color: #06111f;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 12px 42px rgba(0, 242, 254, 0.36);
+}
+
+.cart-float-button span {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    background: #38ef7d;
+    color: #06111f;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 900;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1300;
+    width: min(430px, 92vw);
+    height: 100vh;
+    padding: 28px;
+    transform: translateX(110%);
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-panel.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.panel-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.cart-items {
+    display: grid;
+    gap: 16px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+}
+
+.cart-item img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cart-item h3 {
+    font-size: 0.98rem;
+}
+
+.cart-item p,
+.empty-cart {
+    color: var(--text-muted);
+}
+
+.quantity-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.quantity-controls button,
+.remove-item {
+    border: none;
+    color: #06111f;
+    background: var(--brand-accent-solid);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.quantity-controls button {
+    width: 25px;
+    height: 25px;
+}
+
+.remove-item {
+    width: 30px;
+    height: 30px;
+}
+
+.cart-summary {
+    margin-top: auto;
+    display: grid;
+    gap: 10px;
+    color: var(--text-muted);
+}
+
+.cart-summary div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cart-summary strong {
+    color: #fff;
+}
+
+.summary-total {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 1.2rem;
+}
+
+.checkout-link {
+    justify-content: center;
+    text-align: center;
+}
+
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    display: none;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(10px);
+}
+
+.auth-modal.open {
+    display: grid;
+}
+
+.auth-card {
+    position: relative;
+    width: min(440px, 100%);
+    padding: 30px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.auth-tab {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 12px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    color: #06111f;
+    background: var(--brand-accent);
+}
+
+.auth-form {
+    display: none;
+    gap: 12px;
+}
+
+.auth-form.active {
+    display: grid;
+}
+
+.auth-form input {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 960px) {
+    .delivery-grid,
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-toolbar {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-floating-card {
+        position: static;
+        margin-top: 16px;
+    }
+
+    .cart-float-button {
+        right: 16px;
+        bottom: 96px;
+    }
+}

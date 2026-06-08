@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-config="nom">Chargement...</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Configuration dynamique de Mike Auto -->
     <script src="config.js"></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -25,14 +25,15 @@
             </div>
             <ul class="nav-links">
                 <li><a href="#hero">Accueil</a></li>
-                <li><a href="#about">L'Agence</a></li>
-                <li><a href="#occasions">Stock</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#devis-section">Estimer / Financer</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#livraison">Livraison</a></li>
+                <li><a href="#paiement">Paiement</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             
             <!-- Icônes d'actions épurées et lumineuses -->
             <div class="nav-actions">
+                <button class="auth-open-btn" type="button" data-auth-open>Connexion</button>
                 <a href="#" id="nav-phone-link" class="icon-action-btn phone-btn" title="Nous appeler immédiatement">
                     📞
                 </a>
@@ -48,27 +49,128 @@
         <section id="hero" class="hero-variant">
             <div class="hero-grid">
                 <div class="hero-text-block">
-                    <span class="hero-badge">✨ Partenaire de confiance</span>
-                    <h1 data-config="slogan"></h1>
-                    <p data-config="descriptionShort" class="hero-p"></p>
+                    <span class="hero-badge">✨ Boutique mécanique premium</span>
+                    <h1>Pièces mécaniques fiables, livrées rapidement</h1>
+                    <p class="hero-p">Commandez vos freins, courroies, filtres, huiles et accessoires auto avec un panier flottant, un compte client et un paiement simple.</p>
                     <div class="hero-cta-group">
-                        <a href="#occasions" class="btn-primary">Voir le stock</a>
-                        <a href="#devis-section" class="btn-secondary">Demander un devis</a>
+                        <a href="#catalogue" class="btn-primary">Acheter maintenant</a>
+                        <button class="btn-secondary" type="button" data-auth-open>Créer un compte</button>
+                    </div>
+                    <div class="hero-stats">
+                        <span><strong>24/48h</strong> expédition</span>
+                        <span><strong>4,8/5</strong> clients</span>
+                        <span><strong>+120</strong> références</span>
                     </div>
                 </div>
                 <div class="hero-image-block">
                     <div class="image-overlay-card">
                         <img data-img="imgHero" alt="Showroom Automobile">
                     </div>
+                    <div class="hero-floating-card">
+                        <span>Diagnostic offert</span>
+                        <strong>dès 149 € d'achat</strong>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="livraison" class="delivery-section">
+            <div class="section-header">
+                <span class="section-tag">Livraison</span>
+                <h2>Options de livraison flexibles</h2>
+                <p>Choisissez le mode adapté à votre urgence mécanique.</p>
+            </div>
+            <div class="delivery-grid">
+                <article class="delivery-card">
+                    <span class="delivery-icon">🚚</span>
+                    <h3>Standard</h3>
+                    <p>Livraison à domicile sous 3 à 5 jours ouvrés.</p>
+                    <strong>6,90 €</strong>
+                </article>
+                <article class="delivery-card">
+                    <span class="delivery-icon">⚡</span>
+                    <h3>Express</h3>
+                    <p>Expédition prioritaire sous 24/48h selon disponibilité.</p>
+                    <strong>14,90 €</strong>
+                </article>
+                <article class="delivery-card">
+                    <span class="delivery-icon">🏁</span>
+                    <h3>Retrait atelier</h3>
+                    <p>Retrait gratuit chez Mike Auto à Boussu sur rendez-vous.</p>
+                    <strong>Gratuit</strong>
+                </article>
+            </div>
+        </section>
+
+        <section id="paiement" class="checkout-section">
+            <div class="checkout-grid">
+                <div>
+                    <span class="section-tag">Commande</span>
+                    <h2>Livraison & paiement</h2>
+                    <p>Remplissez vos informations pour générer une commande de démonstration. Un vrai paiement en ligne pourra être connecté ensuite via Stripe, PayPal ou Mollie.</p>
+                </div>
+
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="checkout-name">Nom complet</label>
+                            <input type="text" id="checkout-name" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="checkout-email">Email</label>
+                            <input type="email" id="checkout-email" name="email" placeholder="exemple@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="checkout-address">Adresse de livraison</label>
+                        <input type="text" id="checkout-address" name="address" placeholder="Rue, numéro, ville" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="delivery-method">Mode de livraison</label>
+                            <select id="delivery-method" name="delivery" required>
+                                <option value="standard">Standard — 6,90 €</option>
+                                <option value="express">Express — 14,90 €</option>
+                                <option value="pickup">Retrait atelier — gratuit</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="payment-method">Paiement</label>
+                            <select id="payment-method" name="payment" required>
+                                <option value="card">Carte bancaire</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="transfer">Virement bancaire</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="demo-card-fields">
+                        <div class="form-field">
+                            <label for="card-number">Numéro de carte</label>
+                            <input type="text" id="card-number" inputmode="numeric" placeholder="4242 4242 4242 4242">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="card-expiry">Expiration</label>
+                                <input type="text" id="card-expiry" placeholder="MM/AA">
+                            </div>
+                            <div class="form-field">
+                                <label for="card-cvc">CVC</label>
+                                <input type="text" id="card-cvc" inputmode="numeric" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit-modern">Valider la commande</button>
+                    <p id="checkout-message" class="checkout-message" role="status"></p>
+                </form>
             </div>
         </section>
 
         <!-- Bandeau de Chiffres Clés Lumineux -->
         <div class="trust-bar">
-            <div class="trust-item"><strong>+10 ans</strong><span>D'Expertise</span></div>
-            <div class="trust-item"><strong>100%</strong><span>Véhicules Inspectés</span></div>
-            <div class="trust-item"><strong>6j/7</strong><span>Sur Rendez-vous</span></div>
+            <div class="trust-item"><strong>Garantie</strong><span>Pièces contrôlées</span></div>
+            <div class="trust-item"><strong>Livraison</strong><span>Belgique & France</span></div>
+            <div class="trust-item"><strong>Paiement</strong><span>Carte ou virement</span></div>
+            <div class="trust-item"><strong>Support</strong><span>Conseil atelier</span></div>
         </div>
 
         <!-- Section À Propos -->
@@ -85,72 +187,26 @@
             </div>
         </section>
 
-        <!-- Section Véhicules d'Occasion (Stock) -->
-        <section id="occasions" class="showroom-section">
+        <!-- Section boutique de pièces mécaniques -->
+        <section id="catalogue" class="showroom-section shop-section">
             <div class="section-header">
-                <span class="section-tag">Arrivages récents</span>
-                <h2>Notre Sélection Occasion</h2>
-                <p>Des véhicules rigoureusement sélectionnés, révisés et garantis.</p>
+                <span class="section-tag">Catalogue</span>
+                <h2>Pièces mécaniques populaires</h2>
+                <p>Sélectionnez vos pièces, ajoutez-les au panier et finalisez votre commande en quelques clics.</p>
             </div>
 
-            <div class="modern-grid">
-                <!-- Carte 1 -->
-                <div class="modern-card">
-                    <div class="card-img-wrapper">
-                        <img data-img="imgCar1" alt="Voiture d'occasion 1">
-                    </div>
-                    <div class="card-body">
-                        <h3>Véhicule Sélectionné 1</h3>
-                        <p class="specs">Garantie constructeur • Kilométrage certifié</p>
-                        <div class="card-footer">
-                            <span class="price">Sur demande</span>
-                            <button class="btn-card" onclick="ouvrirModale('Véhicule 1')">Réserver</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Carte 2 -->
-                <div class="modern-card">
-                    <div class="card-img-wrapper">
-                        <img data-img="imgCar2" alt="Voiture d'occasion 2">
-                    </div>
-                    <div class="card-body">
-                        <h3>Véhicule Sélectionné 2</h3>
-                        <p class="specs">Historique complet • Prêt à rouler</p>
-                        <div class="card-footer">
-                            <span class="price">Sur demande</span>
-                            <button class="btn-card" onclick="ouvrirModale('Véhicule 2')">Réserver</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Carte 3 -->
-                <div class="modern-card">
-                    <div class="card-img-wrapper">
-                        <img data-img="imgCar3" alt="Voiture d'occasion 3">
-                    </div>
-                    <div class="card-body">
-                        <h3>Véhicule Sélectionné 3</h3>
-                        <p class="specs">Contrôle technique certifié • Entretien à jour</p>
-                        <div class="card-footer">
-                            <span class="price">Sur demande</span>
-                            <button class="btn-card" onclick="ouvrirModale('Véhicule 3')">Réserver</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Carte 4 -->
-                <div class="modern-card">
-                    <div class="card-img-wrapper">
-                        <img data-img="imgCar4" alt="Voiture d'occasion 4">
-                    </div>
-                    <div class="card-body">
-                        <h3>Véhicule Sélectionné 4</h3>
-                        <p class="specs">Idéal jeune conducteur • Faible consommation</p>
-                        <div class="card-footer">
-                            <span class="price">Sur demande</span>
-                            <button class="btn-card" onclick="ouvrirModale('Véhicule 4')">Réserver</button>
-                        </div>
-                    </div>
-                </div>
+            <div class="shop-toolbar">
+                <label for="category-filter">Filtrer par catégorie</label>
+                <select id="category-filter">
+                    <option value="all">Toutes les pièces</option>
+                    <option value="freinage">Freinage</option>
+                    <option value="moteur">Moteur</option>
+                    <option value="entretien">Entretien</option>
+                    <option value="diagnostic">Diagnostic</option>
+                </select>
             </div>
+
+            <div id="product-grid" class="modern-grid product-grid" aria-live="polite"></div>
         </section>
 
         <!-- NOUVEAU : Section Services & Atelier (Côte à côte / Grille horizontale) -->
@@ -280,6 +336,59 @@
         </div>
     </div>
 
+    <button id="cart-float-button" class="cart-float-button" type="button" aria-label="Ouvrir le panier">
+        🛒
+        <span id="cart-count">0</span>
+    </button>
+
+    <aside id="cart-panel" class="cart-panel" aria-label="Panier flottant" aria-hidden="true">
+        <div class="cart-header">
+            <div>
+                <span class="section-tag">Panier</span>
+                <h2>Votre commande</h2>
+            </div>
+            <button class="panel-close" type="button" data-cart-close aria-label="Fermer le panier">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+            <div><span>Sous-total</span><strong id="cart-subtotal">0,00 €</strong></div>
+            <div><span>Livraison</span><strong id="cart-delivery">6,90 €</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="cart-total">6,90 €</strong></div>
+        </div>
+        <a href="#paiement" class="btn-primary checkout-link" data-cart-close>Passer au paiement</a>
+    </aside>
+
+    <div id="auth-modal" class="auth-modal" aria-hidden="true">
+        <div class="auth-card">
+            <button class="panel-close" type="button" data-auth-close aria-label="Fermer">×</button>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth-tab="login">Connexion</button>
+                <button type="button" class="auth-tab" data-auth-tab="register">Inscription</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <h2>Connectez-vous</h2>
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" placeholder="client@email.com" required>
+                <label for="login-password">Mot de passe</label>
+                <input id="login-password" type="password" placeholder="Votre mot de passe" required>
+                <button type="submit" class="btn-submit-modern">Se connecter</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <h2>Créer un compte</h2>
+                <label for="register-name">Nom</label>
+                <input id="register-name" type="text" placeholder="Votre nom" required>
+                <label for="register-email">Email</label>
+                <input id="register-email" type="email" placeholder="client@email.com" required>
+                <label for="register-password">Mot de passe</label>
+                <input id="register-password" type="password" minlength="6" placeholder="6 caractères minimum" required>
+                <button type="submit" class="btn-submit-modern">S'inscrire</button>
+            </form>
+            <p id="auth-message" class="checkout-message" role="status"></p>
+        </div>
+    </div>
+
     <!-- Bouton d'action flottant synchro Calendly -->
     <a href="#" id="calendly-btn" class="calendly-float" target="_blank" rel="noopener noreferrer" title="Prendre rendez-vous">📅 Prendre RDV</a>
 
@@ -291,7 +400,7 @@
                 const key = element.getAttribute('data-config');
                 if (ClientConfig[key]) {
                     if (element.tagName.toLowerCase() === 'title') {
-                        document.title = `${ClientConfig[key]} | Expertise Automobile`;
+                        document.title = `${ClientConfig[key]} | Pièces mécaniques en ligne`;
                     } else {
                         element.innerText = ClientConfig[key];
                     }
