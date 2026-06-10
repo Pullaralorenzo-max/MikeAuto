@@ -31,6 +31,13 @@
                 <li><a href="#devis-section">Estimer / Financer</a></li>
             </ul>
             
+            <!-- Bouton Hamburger mobile -->
+            <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             <!-- Icônes d'actions épurées et lumineuses -->
             <div class="nav-actions">
                 <a href="#" id="nav-phone-link" class="icon-action-btn phone-btn" title="Nous appeler immédiatement">
@@ -337,6 +344,24 @@
             if (event.target == document.getElementById("modale")) {
                 fermerModale();
             }
+        }
+
+        // Menu hamburger mobile
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburgerBtn && navLinks) {
+            hamburgerBtn.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('nav-open');
+                hamburgerBtn.classList.toggle('is-active');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen);
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('nav-open');
+                    hamburgerBtn.classList.remove('is-active');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
         }
     </script>
 </body>
